@@ -127,4 +127,3 @@ function InviteDialog({ onClose, onSent }: { onClose: () => void; onSent: () => 
     </Modal>
   )
 }
-
