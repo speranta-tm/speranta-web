@@ -32,6 +32,11 @@ it to `~/speranta-web/bin/ssh-deploy` on the server.
 
 ## `.htaccess`
 
+**PHP support is off** for `sperantatm.adventist.ro` and `stage.` (Plesk → PHP Settings). With it on,
+nginx answers every `*.php` path itself, so the old `/index.php/...` links would get nginx's 404
+before these rules run.
+
+
 - Any path that isn't a file gets `index.html`: the app routes it.
 - The old WordPress addresses (`/index.php/biblia/`, `/index.php/1393-2/` …) answer with a
   permanent redirect to the new pages. The app's `Legacy` page catches any the server doesn't list.
@@ -43,4 +48,4 @@ it to `~/speranta-web/bin/ssh-deploy` on the server.
 |---|---|
 | See what's live | `cat /speranta-web/prod/current-id`; releases: `ls -t /speranta-web/prod/releases` |
 | Roll back | `cd /speranta-web/prod && ln -sfn releases/<id> current.new && mv -T current.new current && echo <id> > current-id` |
-| Go back to the old WordPress | Plesk → the domain's Hosting Settings → document root `public_html` (WordPress is still there, untouched) |
+| Go back to the old WordPress | Plesk → the domain's Hosting Settings → document root `public_html`, and its PHP Settings → PHP support on (WordPress is still there, untouched) |
