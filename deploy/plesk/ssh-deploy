@@ -1,0 +1,80 @@
+#!/bin/bash
+# The web deploy key's forced command on the Plesk server (deploy/plesk/README.md). It
+# allows exactly two commands:
+#
+#   upload <prod|stage> <id>     the built site (a .tgz of dist/) on stdin
+#   activate <prod|stage> <id>   unpack it into releases/<id> and make it the live one
+#
+# Install: copy to ~/speranta-web/bin/ssh-deploy on the server (by hand; a change here is not
+# live until copied).
+set -euo pipefail
+
+read -r verb env_name id extra <<< "${SSH_ORIGINAL_COMMAND:-}" || true
+if [[ ! "$verb" =~ ^(upload|activate)$ || ! "$env_name" =~ ^(prod|stage)$ \
+      || ! "$id" =~ ^[A-Za-z0-9._-]{1,64}$ || -n "${extra:-}" ]]; then
+  echo "refused: ${SSH_ORIGINAL_COMMAND:-<interactive>}" >&2
+  exit 2
+fi
+
+case "$env_name" in
+  prod) host=sperantatm.adventist.ro ;;
+  stage) host=stage.sperantatm.adventist.ro ;;
+esac
+base="${HOME%/}/speranta-web/$env_name"
+incoming="$base/incoming/$id.tgz"
+log() { printf '%(%Y-%m-%d %H:%M:%S)T UTC  %s\n' -1 "$*"; }
+
+if [ "$verb" = upload ]; then
+  mkdir -p "$base/incoming"
+  cat > "$incoming.part"
+  mv "$incoming.part" "$incoming"
+  exit 0
+fi
+
+[ -f "$incoming" ] || { echo "nothing uploaded as $id" >&2; exit 1; }
+release="$base/releases/$id"
+rm -rf "$release"
+mkdir -p "$release"
+tar -xzf "$incoming" -C "$release"
+rm -f "$incoming"
+[ -f "$release/index.html" ] || { log "no index.html in $id"; exit 1; }
+
+previous="$(cat "$base/current-id" 2>/dev/null || true)"
+
+switch_to() {
+  # A relative link, so it means the same inside this chrooted shell and to the web server;
+  # mv -T replaces it in one step: a visitor never finds no site.
+  ln -sfn "releases/$1" "$base/current.new"
+  mv -T "$base/current.new" "$base/current"
+  printf '%s\n' "$1" > "$base/current-id"   # the chrooted shell has no readlink
+}
+
+# The live index.html must be the release's own (-k: the chrooted shell has no CA
+# certificates; the request never leaves the server).
+serves() {
+  local got
+  got="$(curl -fsSk -m 20 -H 'Cache-Control: no-cache' "https://$host/")" || return 1
+  [ "$got" = "$(cat "$base/releases/$1/index.html")" ]
+}
+
+log "activating $id on $env_name (was: ${previous:-nothing})"
+switch_to "$id"
+if serves "$id"; then
+  log "live: $id on https://$host"
+else
+  log "https://$host/ does not serve $id"
+  if [ -n "$previous" ]; then
+    switch_to "$previous"
+    log "back to $previous"
+  fi
+  exit 1
+fi
+
+# Keep the five newest releases, never the live one or the one before it.
+ls -1dt "$base"/releases/*/ | tail -n +6 | while read -r dir; do
+  name="${dir%/}"
+  name="${name##*/}"
+  if [ "$name" != "$id" ] && [ "$name" != "$previous" ]; then
+    rm -rf "$dir"
+  fi
+done
