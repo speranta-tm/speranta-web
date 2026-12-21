@@ -34,7 +34,7 @@ jobs:
       - name: Build
         run: bun run build
         env:
-          VITE_API_BASE: https://sperantatm-api-stage.thorsp.net
+          VITE_API_BASE: https://api-stage.sperantatm.adventist.ro
 
       - uses: actions/upload-artifact@v7
         with:

@@ -75,7 +75,7 @@ jobs:
           else
             target=staging
           fi
-          if [ "$target" = production ]; then api=https://sperantatm-api.thorsp.net; else api=https://sperantatm-api-stage.thorsp.net; fi
+          if [ "$target" = production ]; then api=https://api.sperantatm.adventist.ro; else api=https://api-stage.sperantatm.adventist.ro; fi
           echo "branch=$target" >> "$GITHUB_OUTPUT"
           echo "api=$api" >> "$GITHUB_OUTPUT"
           echo "Deploying $target with VITE_API_BASE=$api"
