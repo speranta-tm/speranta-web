@@ -364,6 +364,10 @@ export const adminApi = {
     request<Account>(`/invites/${encodeURIComponent(token)}/accept`, json('POST', { password })),
 
   me: () => call<Account>('/admin/me'),
+  updateMe: (displayName: string) => call<Account>('/admin/me', json('PATCH', { displayName })),
+  /** ASP.NET Identity's own endpoint; a wrong current password answers PasswordMismatch. */
+  changePassword: (oldPassword: string, newPassword: string) =>
+    call<unknown>('/auth/manage/info', json('POST', { oldPassword, newPassword })),
   dashboard: () => call<Dashboard>('/admin/dashboard'),
 
   mailStatus: () => call<MailHealth>('/admin/mail-status'),
@@ -426,9 +430,6 @@ export const adminApi = {
   admins: () => call<Admins>('/admin/admins'),
   inviteAdmin: (email: string, displayName: string) =>
     call<Admins>('/admin/admins/invites', json('POST', { email, displayName })),
-  /** Makes someone an admin at once with this password; nothing is emailed. */
-  createAdmin: (email: string, displayName: string, password: string) =>
-    call<Admins>('/admin/admins', json('POST', { email, displayName, password })),
   revokeInvite: (id: number) => call<void>(`/admin/admins/invites/${id}`, json('DELETE')),
   removeAdmin: (id: string) => call<void>(`/admin/admins/${id}`, json('DELETE')),
 

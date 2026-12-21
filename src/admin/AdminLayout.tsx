@@ -110,9 +110,15 @@ export function AdminLayout() {
         </span>
         <div className="flex min-w-0 flex-col">
           <span className="t-label truncate text-white">{name}</span>
-          <button type="button" onClick={signOut} className="t-caption self-start text-muted hover:text-white">
-            Ieșire
-          </button>
+          <span className="t-caption flex gap-2 text-muted">
+            <Link to="/admin/cont" onClick={() => setMenuOpen(false)} className="hover:text-white">
+              Contul meu
+            </Link>
+            <span aria-hidden="true">·</span>
+            <button type="button" onClick={signOut} className="hover:text-white">
+              Ieșire
+            </button>
+          </span>
         </div>
       </div>
     </nav>

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
 import { AdminLayout } from './AdminLayout'
 import { AdminsPage } from './pages/AdminsPage'
+import { AccountPage } from './pages/AccountPage'
 import { AnnouncementEditorPage, AnnouncementsPage } from './pages/AnnouncementsPages'
 import { AcceptInvitePage, ForgotPasswordPage, LoginPage, ResetPasswordPage } from './pages/AuthPages'
 import { BookEditorPage } from './pages/BookEditorPage'
@@ -54,6 +55,7 @@ export default function AdminApp() {
         <Route path="carti" element={<BooksPage />} />
         <Route path="carti/:id" element={<BookEditorPage />} />
         <Route path="administratori" element={<AdminsPage />} />
+        <Route path="cont" element={<AccountPage />} />
         <Route
           path="*"
           element={
