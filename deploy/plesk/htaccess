@@ -1,0 +1,25 @@
+# Apache settings for the site on the conference's Plesk server (deploy/plesk/README.md).
+# Copied into the build as .htaccess by the deploy. nginx serves files with a static extension
+# (js, css, png, webp, html, ...) itself; everything else reaches these rules.
+
+Options -MultiViews -Indexes
+RewriteEngine On
+
+# The old WordPress addresses, moved for good (search engines update their links).
+# A shared link the server doesn't know still reaches the app, whose Legacy page maps it.
+RewriteRule ^(index\.php/)?(1393-2|activitati-cu-copiii)/?$ /activitati-pentru-copii [R=301,L]
+RewriteRule ^(index\.php/)?(biblia|viata-lui-isus|tragedia-veacurilor|calea-catre-hristos|biblia-pentru-elevi|mesajul-lui-dumnezeu-pentru-tine)/?$ /carti-gratuite/$2 [R=301,L]
+RewriteRule ^index\.php/(anunturi|contact|carti-gratuite)/?$ /$1 [R=301,L]
+RewriteRule ^index\.php(/.*)?$ / [R=301,L]
+RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php)(/.*)?$ / [R=301,L]
+
+# A single-page app: any path that isn't a file is the app, which routes it.
+FallbackResource /index.html
+
+<IfModule mod_headers.c>
+  # The page that names the current build, and the service worker: always checked.
+  <FilesMatch "^(index\.html|sw\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>

@@ -6,10 +6,11 @@ WordPress site at sperantatm.adventist.ro.
 - **Stack:** React 19 · Vite · TypeScript · Tailwind CSS v4 · React Router · Bun
 - **API:** [`speranta-api`](https://github.com/maze-33/speranta-api)
 - **Design:** [Figma](https://www.figma.com/design/NolJGaQ4AKE8Eqwc3ZXTaS). Every visual change is designed there first.
-- **Hosting:** Cloudflare Pages, project `speranta-web`. Merge to `main` → staging
-  (https://staging.speranta-web.pages.dev, stage API); a GitHub Release `vX.Y.Z` → production
-  (https://sperantatm.thorsp.net, prod API); each PR from this repo gets its own preview on the stage
-  API, linked in a PR comment. Release the API first when the site needs its new endpoints.
+- **Hosting:** the conference's Plesk server, in the church's subscription. Merge to `main` →
+  staging (https://stage.sperantatm.adventist.ro, stage API); a GitHub Release `vX.Y.Z` → production
+  (https://sperantatm.adventist.ro, prod API): [deploy/plesk/README.md](deploy/plesk/README.md). Each PR
+  from this repo gets its own preview on Cloudflare Pages (stage API), linked in a PR comment. Release
+  the API first when the site needs its new endpoints.
 
 ## Running it
 
