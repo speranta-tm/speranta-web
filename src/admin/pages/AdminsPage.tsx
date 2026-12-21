@@ -13,7 +13,6 @@ export function AdminsPage() {
   useTitle('Administratori')
   const admins = useRemote('admins', () => adminApi.admins())
   const [inviting, setInviting] = useState(false)
-  const [creating, setCreating] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   async function act(run: () => Promise<unknown>) {
@@ -28,10 +27,7 @@ export function AdminsPage() {
 
   return (
     <>
-      <PageHead title="Administratori" sub="Doar persoanele adăugate de un administrator pot intra în panou">
-        <Button variant="secondary" onClick={() => setCreating(true)}>
-          Adaugă cu parolă
-        </Button>
+      <PageHead title="Administratori" sub="Doar persoanele invitate pot intra în panou">
         <Button icon="users" onClick={() => setInviting(true)}>
           Invită pe cineva
         </Button>
@@ -87,7 +83,6 @@ export function AdminsPage() {
         </Card>
       )}
       {inviting && <InviteDialog onClose={() => setInviting(false)} onSent={() => { setInviting(false); admins.reload() }} />}
-      {creating && <CreateAdminDialog onClose={() => { setCreating(false); admins.reload() }} />}
     </>
   )
 }
@@ -126,110 +121,6 @@ function InviteDialog({ onClose, onSent }: { onClose: () => void; onSent: () => 
           </Button>
           <Button type="submit" disabled={busy || !email}>
             {busy ? 'Se trimite…' : 'Trimite invitația'}
-          </Button>
-        </div>
-      </form>
-    </Modal>
-  )
-}
-
-/** A password that is easy to read out or type: no 0/O, 1/l/I. */
-function generatePassword(length = 10) {
-  const alphabet = 'abcdefghjkmnpqrstuvwxyz23456789'
-  const bytes = crypto.getRandomValues(new Uint8Array(length))
-  return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('')
-}
-
-/**
- * Makes someone an admin at once, with a password chosen here, for when an emailed invitation
- * won't do (email not set up, or the person can't easily get it). Nothing is sent: the dialog
- * ends by showing the sign-in details to hand over.
- */
-function CreateAdminDialog({ onClose }: { onClose: () => void }) {
-  const [email, setEmail] = useState('')
-  const [name, setName] = useState('')
-  const [password, setPassword] = useState(generatePassword)
-  const [errors, setErrors] = useState<Record<string, string>>({})
-  const [busy, setBusy] = useState(false)
-  const [done, setDone] = useState(false)
-  const [copied, setCopied] = useState(false)
-
-  async function submit(e: FormEvent) {
-    e.preventDefault()
-    setBusy(true)
-    setErrors({})
-    try {
-      await adminApi.createAdmin(email.trim(), name.trim(), password)
-      setDone(true)
-    } catch (err) {
-      setErrors(err instanceof ApiError && Object.keys(err.fields).length ? { ...err.fields } : { form: 'Contul nu a putut fi creat.' })
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  async function copy() {
-    await navigator.clipboard.writeText(`${location.origin}/admin\nEmail: ${email.trim()}\nParolă: ${password}`)
-    setCopied(true)
-  }
-
-  if (done) {
-    return (
-      <Modal onClose={onClose} label="Administrator adăugat">
-        <div className="flex flex-col gap-4">
-          <h2 className="t-h2 text-ink">Administrator adăugat</h2>
-          <p className="t-small text-body">Contul e gata. Dă-i persoanei aceste date ca să intre în panou:</p>
-          <div className="t-body rounded-lg bg-surface px-4 py-3 text-ink">
-            <div>{location.origin}/admin</div>
-            <div>Email: {email.trim()}</div>
-            <div>
-              Parolă: <span className="font-semibold">{password}</span>
-            </div>
-          </div>
-          <div className="flex justify-end gap-2">
-            <Button type="button" size="s" variant="ghost" onClick={copy}>
-              {copied ? 'Copiat' : 'Copiază'}
-            </Button>
-            <Button type="button" onClick={onClose}>
-              Gata
-            </Button>
-          </div>
-        </div>
-      </Modal>
-    )
-  }
-
-  return (
-    <Modal onClose={onClose} label="Adaugă un administrator cu parolă">
-      <form onSubmit={submit} className="flex flex-col gap-4">
-        <h2 className="t-h2 text-ink">Adaugă un administrator</h2>
-        <p className="t-small text-body">
-          Contul e gata imediat, cu parola de mai jos. Nu se trimite niciun email: îi dai tu persoanei parola.
-        </p>
-        <TextField label="Email" required type="email" placeholder="nume@exemplu.ro" value={email} error={errors.email} onChange={(e) => setEmail(e.target.value)} />
-        <TextField label="Nume" placeholder="ex. Daniel Pop" value={name} error={errors.displayName} onChange={(e) => setName(e.target.value)} />
-        <div className="flex items-end gap-2">
-          <TextField
-            label="Parolă"
-            required
-            className="flex-1"
-            autoComplete="off"
-            spellCheck={false}
-            value={password}
-            error={errors.password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <Button type="button" size="s" variant="ghost" onClick={() => setPassword(generatePassword())}>
-            Generează alta
-          </Button>
-        </div>
-        {errors.form && <ErrorNote>{errors.form}</ErrorNote>}
-        <div className="flex justify-end gap-2">
-          <Button type="button" size="s" variant="ghost" onClick={onClose}>
-            Renunță
-          </Button>
-          <Button type="submit" disabled={busy || !email || !password}>
-            {busy ? 'Se creează…' : 'Creează contul'}
           </Button>
         </div>
       </form>
