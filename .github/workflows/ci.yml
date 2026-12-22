@@ -30,6 +30,11 @@ jobs:
       - name: Lint
         run: bun run lint
 
+      # The generated API types are what the committed contract (src/lib/api/openapi.json) says,
+      # and a warning when speranta-api's main has a newer contract than this branch.
+      - name: API types match the contract
+        run: bun run api:check
+
       # tsc runs as part of build (`tsc -b && vite build`), so a type error fails here too.
       - name: Build
         run: bun run build

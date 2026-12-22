@@ -39,12 +39,32 @@ src/index.css          design tokens and text styles, one-to-one with the Figma 
 src/content/           page texts that live in code: the six books, the church's facts
 src/components/        Header, Footer, Button, Field (inputs, radios, checkboxes), icons
 src/pages/             one file per page
-src/lib/api.ts         the API client and the shapes it returns
-scripts/               prepare-images.py, which builds src/assets/img from the old site's photos
+src/lib/api.ts         the API client; its shapes are aliases of the generated ones
+src/lib/api/           speranta-api's contract (openapi.json) and its generated TypeScript (schema.d.ts)
+src/admin/api.ts       the admin's calls and session
+scripts/               prepare-images.py (src/assets/img from the old site's photos), api-types.ts (below)
 ```
 
 The texts on the pages are in code; what the church changes week to week (schedule,
 flyer, books in stock, announcements) comes from the API and is edited in the admin.
+
+## The API's shapes come from its contract
+
+speranta-api commits its OpenAPI document (`openapi/v1.json`); `src/lib/api/schema.d.ts` is generated
+from it, and every shape in `src/lib/api.ts` and `src/admin/api.ts` is an alias of a generated one
+(`export type BookInfo = Schema<'BookDto'>`). So a field the API renames, drops or makes nullable
+fails the build here instead of breaking a page. Never write a shape by hand: alias it.
+
+When the API changes:
+
+```bash
+bun run api:types                                          # take the contract on speranta-api's main
+bun run api:types --from ../speranta-api/openapi/v1.json   # or a local API branch, before it merges
+```
+
+It rewrites `src/lib/api/openapi.json` and `src/lib/api/schema.d.ts`; commit both. CI
+(`bun run api:check`) fails when the types don't match the committed contract, and warns when the
+API's main has a newer contract than this branch.
 
 ## Pages
 

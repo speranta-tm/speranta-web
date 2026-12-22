@@ -1,7 +1,7 @@
 // The admin's half of the API client: the session (Identity bearer tokens) and
-// every /admin call, with the shapes mirrored from speranta-api's Contracts.cs.
+// every /admin call, typed from speranta-api's contract.
 import { useSyncExternalStore } from 'react'
-import { ApiError, apiUrl, request, type DayOfWeek, type AgeGroup, type DeliveryMethod } from '../lib/api'
+import { ApiError, apiUrl, request, type Schema, type DeliveryMethod } from '../lib/api'
 
 const TOKEN_KEY = 'speranta.admin.token'
 const REFRESH_KEY = 'speranta.admin.refresh'
@@ -56,10 +56,7 @@ export function useToken(): string | null {
   return useSyncExternalStore(session.subscribe, () => session.token)
 }
 
-interface TokenResponse {
-  accessToken: string
-  refreshToken: string
-}
+type TokenResponse = Schema<'AccessTokenResponse'>
 
 // An access token lasts an hour. One renewal at a time, shared by every request
 // that hit the expiry together.
@@ -117,237 +114,46 @@ const qs = (params: Record<string, string | number | undefined | null>) => {
   return s ? `?${s}` : ''
 }
 
-// ---- Shapes ----------------------------------------------------------------------
+// ---- Shapes: generated from speranta-api's contract (see src/lib/api.ts) ---------
 
-export type OrderStatus = 'New' | 'Confirmed' | 'Delivered' | 'PickedUp' | 'Cancelled'
-export type SignupStatus = 'New' | 'Contacted' | 'Enrolled' | 'Withdrawn'
-export type MessageStatus = 'New' | 'Answered'
-export type AnnouncementStatus = 'Draft' | 'Published'
-export type SubmissionKind = 'BookOrder' | 'KidsSignup' | 'ContactMessage'
+export type OrderStatus = Schema<'OrderStatus'>
+export type SignupStatus = Schema<'SignupStatus'>
+export type MessageStatus = Schema<'MessageStatus'>
+export type AnnouncementStatus = Schema<'AnnouncementStatus'>
+export type SubmissionKind = Schema<'SubmissionKind'>
 
-export interface Activity {
-  at: string
-  text: string
-}
+export type Activity = Schema<'ActivityDto'>
 
-export interface SubmissionList<Row, S extends string> {
-  items: Row[]
-  total: number
-  pageNumber: number
-  pageSize: number
-  counts: Record<S, number>
-  thisMonth: number
-}
+export type OrderRow = Schema<'BookOrderRow'>
+export type OrderDetail = Schema<'BookOrderDetail'>
+export type OrderList = Schema<'SubmissionListOfBookOrderRowAndOrderStatus'>
+export type SignupRow = Schema<'KidsSignupRow'>
+export type SignupDetail = Schema<'KidsSignupDetail'>
+export type SignupList = Schema<'SubmissionListOfKidsSignupRowAndSignupStatus'>
+export type MessageRow = Schema<'ContactMessageRow'>
+export type MessageDetail = Schema<'ContactMessageDetail'>
+export type MessageList = Schema<'SubmissionListOfContactMessageRowAndMessageStatus'>
 
-export interface OrderRow {
-  id: number
-  createdAt: string
-  fullName: string
-  phone: string
-  bookSlug: string
-  bookTitle: string
-  deliveryMethod: DeliveryMethod
-  address: string | null
-  status: OrderStatus
-  emailPending: boolean
-}
+export type DashboardTodo = Schema<'DashboardTodo'>
+export type Dashboard = Schema<'Dashboard'>
 
-export interface OrderDetail extends OrderRow {
-  updatedAt: string
-  ageGroup: AgeGroup | null
-  hasBibleAtHome: boolean | null
-  internalNote: string | null
-  history: Activity[]
-}
+export type MailState = Schema<'MailState'>
+export type MailHealth = Schema<'MailHealthDto'>
 
-export interface SignupRow {
-  id: number
-  createdAt: string
-  parentName: string
-  phone: string
-  email: string | null
-  childFirstName: string | null
-  childAge: number | null
-  group: 'UnderSeven' | 'SevenToFourteen' | null
-  participatedBefore: boolean
-  message: string | null
-  status: SignupStatus
-  emailPending: boolean
-}
+export type AdminAnnouncementRow = Schema<'AdminAnnouncementRow'>
+export type AdminAnnouncement = Schema<'AdminAnnouncement'>
+export type SaveAnnouncement = Schema<'SaveAnnouncementRequest'>
+export type UploadedFile = Schema<'FileDto'>
+export type Schedule = Schema<'ScheduleDto'>
+export type AdminFlyer = Schema<'AdminFlyer'>
+export type AdminBook = Schema<'AdminBook'>
+/** The book editor's fields, as saved (PUT/POST /admin/books). */
+export type BookFields = Schema<'SaveBookRequest'>
+export type AdminBookDetail = Schema<'AdminBookDetail'>
 
-export interface SignupDetail extends SignupRow {
-  updatedAt: string
-  internalNote: string | null
-  history: Activity[]
-}
-
-export interface MessageRow {
-  id: number
-  createdAt: string
-  name: string
-  email: string
-  subject: string | null
-  preview: string
-  status: MessageStatus
-  emailPending: boolean
-}
-
-export interface MessageDetail {
-  id: number
-  createdAt: string
-  firstName: string | null
-  lastName: string | null
-  email: string
-  subject: string | null
-  body: string
-  status: MessageStatus
-  history: Activity[]
-  emailPending: boolean
-}
-
-export interface DashboardTodo {
-  kind: SubmissionKind
-  id: number
-  title: string
-  detail: string
-  at: string
-}
-
-export interface Dashboard {
-  displayName: string | null
-  newOrders: number
-  ordersThisMonth: number
-  newSignups: number
-  enrolledKids: number
-  newMessages: number
-  messagesThisMonth: number
-  todo: DashboardTodo[]
-}
-
-export type MailState = 'Ok' | 'Failing' | 'NotConfigured'
-
-export interface MailHealth {
-  state: MailState
-  pending: number
-  failingSince: string | null
-  lastSuccessAt: string | null
-  lastCheckAt: string | null
-  lastError: string | null
-  notifyTo: string
-}
-
-export interface AdminAnnouncementRow {
-  id: number
-  slug: string
-  title: string
-  status: AnnouncementStatus
-  publishAt: string | null
-  isLive: boolean
-  coverUrl: string | null
-  updatedAt: string
-}
-
-export interface AdminAnnouncement {
-  id: number
-  slug: string
-  title: string
-  bodyHtml: string
-  coverFileId: string | null
-  coverUrl: string | null
-  status: AnnouncementStatus
-  publishAt: string | null
-  showOnHome: boolean
-  createdAt: string
-  updatedAt: string
-}
-
-export interface SaveAnnouncement {
-  title: string
-  bodyHtml: string
-  coverFileId: string | null
-  status: AnnouncementStatus
-  publishAt: string | null
-  showOnHome: boolean
-}
-
-export interface UploadedFile {
-  id: string
-  url: string
-  fileName: string
-  contentType: string
-  sizeBytes: number
-}
-
-export interface Schedule {
-  services: { day: DayOfWeek; start: string; end: string }[]
-  kidsGroups: { label: string; start: string; end: string }[]
-  kidsPhone: string
-}
-
-export interface AdminFlyer {
-  url: string
-  fileName: string
-  uploadedAt: string
-  sizeBytes: number
-  downloads: number
-}
-
-export interface AdminBook {
-  id: number
-  slug: string
-  title: string
-  isAvailable: boolean
-  sortOrder: number
-  newThisMonth: number
-  coverUrl: string | null
-}
-
-/** The book editor's fields (GET/PUT /admin/books/{id}). */
-export interface BookFields {
-  title: string
-  heading: string | null
-  blurb: string
-  lead: string
-  paragraphs: string[]
-  benefits: string[]
-  closing: string | null
-  formEyebrow: string | null
-  formTitle: string | null
-  coverFileId: string | null
-  bannerFileId: string | null
-  isAvailable: boolean
-  asksAgeGroup: boolean
-  asksBibleAtHome: boolean
-  allowsPickup: boolean
-  isForChildren: boolean
-}
-
-export interface AdminBookDetail extends BookFields {
-  id: number
-  slug: string
-  formEyebrow: string
-  formTitle: string
-  coverUrl: string | null
-  bannerUrl: string | null
-  orderCount: number
-}
-
-export interface Account {
-  id: string
-  email: string
-  displayName: string | null
-}
-
-export interface Admins {
-  admins: { id: string; email: string; displayName: string | null; isYou: boolean }[]
-  invites: { id: number; email: string; displayName: string | null; createdAt: string; expiresAt: string }[]
-}
-
-export interface InviteInfo {
-  email: string
-  displayName: string | null
-  invitedBy: string | null
-}
+export type Account = Schema<'AccountInfo'>
+export type Admins = Schema<'AdminsDto'>
+export type InviteInfo = Schema<'InviteInfo'>
 
 // ---- Calls -----------------------------------------------------------------------
 
@@ -376,7 +182,7 @@ export const adminApi = {
   saveAppPassword: (appPassword: string) => call<MailHealth>('/admin/mail-settings', json('PUT', { appPassword })),
 
   orders: (p: { status?: OrderStatus; q?: string; page?: number }) =>
-    call<SubmissionList<OrderRow, OrderStatus>>(`/admin/book-orders${qs({ ...p, pageSize: 25 })}`),
+    call<OrderList>(`/admin/book-orders${qs({ ...p, pageSize: 25 })}`),
   order: (id: number) => call<OrderDetail>(`/admin/book-orders/${id}`),
   updateOrder: (
     id: number,
@@ -385,14 +191,14 @@ export const adminApi = {
   exportOrders: (p: { status?: OrderStatus; q?: string }) => download(`/admin/book-orders.csv${qs(p)}`, 'comenzi.csv'),
 
   signups: (p: { status?: SignupStatus; q?: string; page?: number }) =>
-    call<SubmissionList<SignupRow, SignupStatus>>(`/admin/kids-signups${qs({ ...p, pageSize: 25 })}`),
+    call<SignupList>(`/admin/kids-signups${qs({ ...p, pageSize: 25 })}`),
   signup: (id: number) => call<SignupDetail>(`/admin/kids-signups/${id}`),
   updateSignup: (id: number, body: { status?: SignupStatus; internalNote?: string }) =>
     call<SignupDetail>(`/admin/kids-signups/${id}`, json('PATCH', body)),
   exportSignups: (p: { status?: SignupStatus; q?: string }) => download(`/admin/kids-signups.csv${qs(p)}`, 'inscrieri.csv'),
 
   messages: (p: { status?: MessageStatus; q?: string; page?: number }) =>
-    call<SubmissionList<MessageRow, MessageStatus>>(`/admin/messages${qs({ ...p, pageSize: 50 })}`),
+    call<MessageList>(`/admin/messages${qs({ ...p, pageSize: 50 })}`),
   message: (id: number) => call<MessageDetail>(`/admin/messages/${id}`),
   updateMessage: (id: number, status: MessageStatus) =>
     call<MessageDetail>(`/admin/messages/${id}`, json('PATCH', { status })),

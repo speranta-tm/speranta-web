@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, type AnnouncementSummary, type Page } from './api'
+import { api, type AnnouncementPage } from './api'
 
 export type Loadable<T> = { state: 'loading' } | { state: 'ready'; data: T } | { state: 'error' }
 
@@ -30,6 +30,6 @@ export function useLoad<T, E = never>(
   return answer && answer.key === key ? answer.value : { state: 'loading' }
 }
 
-export function useAnnouncements(page: number, pageSize: number, home = false): Loadable<Page<AnnouncementSummary>> {
+export function useAnnouncements(page: number, pageSize: number, home = false): Loadable<AnnouncementPage> {
   return useLoad(`${page}/${pageSize}/${home}`, () => api.announcements(page, pageSize, home))
 }
