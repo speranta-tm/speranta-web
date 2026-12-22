@@ -2642,8 +2642,8 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         AcceptInviteRequest: {
-            password?: null | string;
-            displayName?: null | string;
+            password: null | string;
+            displayName: null | string;
         };
         AccessTokenResponse: {
             tokenType: null | string;
@@ -2656,7 +2656,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             email: string;
-            displayName?: null | string;
+            displayName: null | string;
         };
         ActivityDto: {
             /** Format: date-time */
@@ -2670,11 +2670,11 @@ export interface components {
             title: string;
             bodyHtml: string;
             /** Format: uuid */
-            coverFileId?: null | string;
-            coverUrl?: null | string;
+            coverFileId: null | string;
+            coverUrl: null | string;
             status: components["schemas"]["AnnouncementStatus"];
             /** Format: date-time */
-            publishAt?: null | string;
+            publishAt: null | string;
             showOnHome: boolean;
             /** Format: date-time */
             createdAt: string;
@@ -2688,9 +2688,9 @@ export interface components {
             title: string;
             status: components["schemas"]["AnnouncementStatus"];
             /** Format: date-time */
-            publishAt?: null | string;
+            publishAt: null | string;
             isLive: boolean;
-            coverUrl?: null | string;
+            coverUrl: null | string;
             /** Format: date-time */
             updatedAt: string;
         };
@@ -2704,27 +2704,27 @@ export interface components {
             sortOrder: number;
             /** Format: int32 */
             newThisMonth: number;
-            coverUrl?: null | string;
+            coverUrl: null | string;
         };
         AdminBookDetail: {
             /** Format: int32 */
             id: number;
             slug: string;
             title: string;
-            heading?: null | string;
+            heading: null | string;
             blurb: string;
             lead: string;
             paragraphs: string[];
             benefits: string[];
-            closing?: null | string;
+            closing: null | string;
             formEyebrow: string;
             formTitle: string;
             /** Format: uuid */
-            coverFileId?: null | string;
-            coverUrl?: null | string;
+            coverFileId: null | string;
+            coverUrl: null | string;
             /** Format: uuid */
-            bannerFileId?: null | string;
-            bannerUrl?: null | string;
+            bannerFileId: null | string;
+            bannerUrl: null | string;
             isAvailable: boolean;
             asksAgeGroup: boolean;
             asksBibleAtHome: boolean;
@@ -2751,7 +2751,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             email: string;
-            displayName?: null | string;
+            displayName: null | string;
             isYou: boolean;
         };
         /** @enum {unknown} */
@@ -2760,7 +2760,7 @@ export interface components {
             slug: string;
             title: string;
             bodyHtml: string;
-            coverUrl?: null | string;
+            coverUrl: null | string;
             /** Format: date-time */
             publishedAt: string;
         };
@@ -2770,7 +2770,7 @@ export interface components {
             slug: string;
             title: string;
             excerpt: string;
-            coverUrl?: null | string;
+            coverUrl: null | string;
             /** Format: date-time */
             publishedAt: string;
         };
@@ -2783,7 +2783,7 @@ export interface components {
             allowsPickup: boolean;
             isForChildren: boolean;
             blurb: string;
-            coverUrl?: null | string;
+            coverUrl: null | string;
         };
         BookOrderDetail: {
             /** Format: int32 */
@@ -2797,26 +2797,26 @@ export interface components {
             bookSlug: string;
             bookTitle: string;
             deliveryMethod: components["schemas"]["DeliveryMethod"];
-            address?: null | string;
-            ageGroup?: null | components["schemas"]["AgeGroup"];
-            hasBibleAtHome?: null | boolean;
+            address: null | string;
+            ageGroup: null | components["schemas"]["AgeGroup"];
+            hasBibleAtHome: null | boolean;
             status: components["schemas"]["OrderStatus"];
-            internalNote?: null | string;
+            internalNote: null | string;
             history: components["schemas"]["ActivityDto"][];
             /** @default false */
             emailPending: boolean;
         };
         BookOrderRequest: {
-            bookSlug?: null | string;
-            fullName?: null | string;
-            phone?: null | string;
-            deliveryMethod?: null | components["schemas"]["DeliveryMethod"];
-            address?: null | string;
-            ageGroup?: null | components["schemas"]["AgeGroup"];
-            hasBibleAtHome?: null | boolean;
+            bookSlug: null | string;
+            fullName: null | string;
+            phone: null | string;
+            deliveryMethod: null | components["schemas"]["DeliveryMethod"];
+            address: null | string;
+            ageGroup: null | components["schemas"]["AgeGroup"];
+            hasBibleAtHome: null | boolean;
             acceptsDeliveryArea: boolean;
             acceptsDataUse: boolean;
-            website?: null | string;
+            website: null | string;
         };
         BookOrderRow: {
             /** Format: int32 */
@@ -2828,7 +2828,7 @@ export interface components {
             bookSlug: string;
             bookTitle: string;
             deliveryMethod: components["schemas"]["DeliveryMethod"];
-            address?: null | string;
+            address: null | string;
             status: components["schemas"]["OrderStatus"];
             /** @default false */
             emailPending: boolean;
@@ -2841,11 +2841,11 @@ export interface components {
             lead: string;
             paragraphs: string[];
             benefits: string[];
-            closing?: null | string;
+            closing: null | string;
             formEyebrow: string;
             formTitle: string;
-            coverUrl?: null | string;
-            bannerUrl?: null | string;
+            coverUrl: null | string;
+            bannerUrl: null | string;
             isAvailable: boolean;
             asksAgeGroup: boolean;
             asksBibleAtHome: boolean;
@@ -2857,10 +2857,10 @@ export interface components {
             id: number;
             /** Format: date-time */
             createdAt: string;
-            firstName?: null | string;
-            lastName?: null | string;
+            firstName: null | string;
+            lastName: null | string;
             email: string;
-            subject?: null | string;
+            subject: null | string;
             body: string;
             status: components["schemas"]["MessageStatus"];
             history: components["schemas"]["ActivityDto"][];
@@ -2868,13 +2868,13 @@ export interface components {
             emailPending: boolean;
         };
         ContactMessageRequest: {
-            firstName?: null | string;
-            lastName?: null | string;
-            email?: null | string;
-            subject?: null | string;
-            message?: null | string;
+            firstName: null | string;
+            lastName: null | string;
+            email: null | string;
+            subject: null | string;
+            message: null | string;
             acceptsDataUse: boolean;
-            website?: null | string;
+            website: null | string;
         };
         ContactMessageRow: {
             /** Format: int32 */
@@ -2883,18 +2883,18 @@ export interface components {
             createdAt: string;
             name: string;
             email: string;
-            subject?: null | string;
+            subject: null | string;
             preview: string;
             status: components["schemas"]["MessageStatus"];
             /** @default false */
             emailPending: boolean;
         };
         CreateInviteRequest: {
-            email?: null | string;
-            displayName?: null | string;
+            email: null | string;
+            displayName: null | string;
         };
         Dashboard: {
-            displayName?: null | string;
+            displayName: null | string;
             /** Format: int32 */
             newOrders: number;
             /** Format: int32 */
@@ -2943,12 +2943,12 @@ export interface components {
             email: string;
         };
         HttpValidationProblemDetails: {
-            type?: null | string;
-            title?: null | string;
+            type: null | string;
+            title: null | string;
             /** Format: int32 */
-            status?: null | number;
-            detail?: null | string;
-            instance?: null | string;
+            status: null | number;
+            detail: null | string;
+            instance: null | string;
             errors: {
                 [key: string]: string[];
             };
@@ -2956,9 +2956,9 @@ export interface components {
         /** Format: binary */
         IFormFile: string;
         InfoRequest: {
-            newEmail?: null | string;
-            newPassword?: null | string;
-            oldPassword?: null | string;
+            newEmail: null | string;
+            newPassword: null | string;
+            oldPassword: null | string;
         };
         InfoResponse: {
             email: string;
@@ -2966,9 +2966,11 @@ export interface components {
         };
         InviteInfo: {
             email: string;
-            displayName?: null | string;
-            invitedBy?: null | string;
+            displayName: null | string;
+            invitedBy: null | string;
         };
+        /** @enum {unknown} */
+        KidsAgeGroup: "UnderSeven" | "SevenToFourteen" | null;
         KidsGroupDto: {
             label: string;
             /** Format: time */
@@ -2985,30 +2987,30 @@ export interface components {
             updatedAt: string;
             parentName: string;
             phone: string;
-            email?: null | string;
-            childFirstName?: null | string;
+            email: null | string;
+            childFirstName: null | string;
             /** Format: int32 */
-            childAge?: null | number;
-            group?: null | string;
+            childAge: null | number;
+            group: null | components["schemas"]["KidsAgeGroup"];
             participatedBefore: boolean;
-            message?: null | string;
+            message: null | string;
             status: components["schemas"]["SignupStatus"];
-            internalNote?: null | string;
+            internalNote: null | string;
             history: components["schemas"]["ActivityDto"][];
             /** @default false */
             emailPending: boolean;
         };
         KidsSignupRequest: {
-            parentName?: null | string;
-            phone?: null | string;
-            email?: null | string;
-            childFirstName?: null | string;
+            parentName: null | string;
+            phone: null | string;
+            email: null | string;
+            childFirstName: null | string;
             /** Format: int32 */
-            childAge?: null | number;
-            participatedBefore?: null | boolean;
-            message?: null | string;
+            childAge: null | number;
+            participatedBefore: null | boolean;
+            message: null | string;
             acceptsDataUse: boolean;
-            website?: null | string;
+            website: null | string;
         };
         KidsSignupRow: {
             /** Format: int32 */
@@ -3017,13 +3019,13 @@ export interface components {
             createdAt: string;
             parentName: string;
             phone: string;
-            email?: null | string;
-            childFirstName?: null | string;
+            email: null | string;
+            childFirstName: null | string;
             /** Format: int32 */
-            childAge?: null | number;
-            group?: null | string;
+            childAge: null | number;
+            group: null | components["schemas"]["KidsAgeGroup"];
             participatedBefore: boolean;
-            message?: null | string;
+            message: null | string;
             status: components["schemas"]["SignupStatus"];
             /** @default false */
             emailPending: boolean;
@@ -3031,24 +3033,24 @@ export interface components {
         LoginRequest: {
             email: string;
             password: string;
-            twoFactorCode?: null | string;
-            twoFactorRecoveryCode?: null | string;
+            twoFactorCode: null | string;
+            twoFactorRecoveryCode: null | string;
         };
         MailHealthDto: {
             state: components["schemas"]["MailState"];
             /** Format: int32 */
             pending: number;
             /** Format: date-time */
-            failingSince?: null | string;
+            failingSince: null | string;
             /** Format: date-time */
-            lastSuccessAt?: null | string;
+            lastSuccessAt: null | string;
             /** Format: date-time */
-            lastCheckAt?: null | string;
-            lastError?: null | string;
+            lastCheckAt: null | string;
+            lastError: null | string;
             notifyTo: string;
         };
         MailSettingsRequest: {
-            appPassword?: null | string;
+            appPassword: null | string;
         };
         /** @enum {unknown} */
         MailState: "Ok" | "Failing" | "NotConfigured";
@@ -3069,7 +3071,7 @@ export interface components {
             /** Format: int32 */
             id: number;
             email: string;
-            displayName?: null | string;
+            displayName: null | string;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -3083,8 +3085,8 @@ export interface components {
             publicKey: string;
         };
         PushSubscribeRequest: {
-            endpoint?: null | string;
-            keys?: null | components["schemas"]["PushKeys"];
+            endpoint: null | string;
+            keys: null | components["schemas"]["PushKeys"];
         };
         RefreshRequest: {
             refreshToken: string;
@@ -3105,29 +3107,29 @@ export interface components {
             newPassword: string;
         };
         SaveAnnouncementRequest: {
-            title?: null | string;
-            bodyHtml?: null | string;
+            title: null | string;
+            bodyHtml: null | string;
             /** Format: uuid */
-            coverFileId?: null | string;
+            coverFileId: null | string;
             status: components["schemas"]["AnnouncementStatus"];
             /** Format: date-time */
-            publishAt?: null | string;
+            publishAt: null | string;
             showOnHome: boolean;
         };
         SaveBookRequest: {
-            title?: null | string;
-            heading?: null | string;
-            blurb?: null | string;
-            lead?: null | string;
-            paragraphs?: null | string[];
-            benefits?: null | string[];
-            closing?: null | string;
-            formEyebrow?: null | string;
-            formTitle?: null | string;
+            title: null | string;
+            heading: null | string;
+            blurb: null | string;
+            lead: null | string;
+            paragraphs: null | string[];
+            benefits: null | string[];
+            closing: null | string;
+            formEyebrow: null | string;
+            formTitle: null | string;
             /** Format: uuid */
-            coverFileId?: null | string;
+            coverFileId: null | string;
             /** Format: uuid */
-            bannerFileId?: null | string;
+            bannerFileId: null | string;
             isAvailable: boolean;
             asksAgeGroup: boolean;
             asksBibleAtHome: boolean;
@@ -3157,7 +3159,7 @@ export interface components {
             services: components["schemas"]["ServiceTimeDto"][];
             kidsGroups: components["schemas"]["KidsGroupDto"][];
             kidsPhone: string;
-            flyer?: null | components["schemas"]["FlyerDto"];
+            flyer: null | components["schemas"]["FlyerDto"];
             books: components["schemas"]["BookDto"][];
         };
         /** @enum {unknown} */
@@ -3209,8 +3211,8 @@ export interface components {
             reference: number;
         };
         TwoFactorRequest: {
-            enable?: null | boolean;
-            twoFactorCode?: null | string;
+            enable: null | boolean;
+            twoFactorCode: null | string;
             resetSharedKey: boolean;
             resetRecoveryCodes: boolean;
             forgetMachine: boolean;
@@ -3219,18 +3221,18 @@ export interface components {
             sharedKey: string;
             /** Format: int32 */
             recoveryCodesLeft: number;
-            recoveryCodes?: null | string[];
+            recoveryCodes: null | string[];
             isTwoFactorEnabled: boolean;
             isMachineRemembered: boolean;
         };
         UpdateAccountRequest: {
-            displayName?: null | string;
+            displayName: null | string;
         };
         UpdateBookOrderRequest: {
-            status?: null | components["schemas"]["OrderStatus"];
-            deliveryMethod?: null | components["schemas"]["DeliveryMethod"];
-            address?: null | string;
-            internalNote?: null | string;
+            status: null | components["schemas"]["OrderStatus"];
+            deliveryMethod: null | components["schemas"]["DeliveryMethod"];
+            address: null | string;
+            internalNote: null | string;
         };
         UpdateBookRequest: {
             isAvailable: boolean;
@@ -3239,8 +3241,8 @@ export interface components {
             status: components["schemas"]["MessageStatus"];
         };
         UpdateKidsSignupRequest: {
-            status?: null | components["schemas"]["SignupStatus"];
-            internalNote?: null | string;
+            status: null | components["schemas"]["SignupStatus"];
+            internalNote: null | string;
         };
     };
     responses: never;
