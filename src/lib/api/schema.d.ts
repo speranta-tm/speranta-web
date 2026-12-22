@@ -2755,7 +2755,7 @@ export interface components {
             isYou: boolean;
         };
         /** @enum {unknown} */
-        AgeGroup: "Under20" | "From20To30" | "From30To40" | "From40To50" | "From50To70" | "Over70" | null;
+        AgeGroup: "Under20" | "From20To30" | "From30To40" | "From40To50" | "From50To70" | "Over70";
         AnnouncementDetail: {
             slug: string;
             title: string;
@@ -2921,7 +2921,7 @@ export interface components {
         /** @enum {unknown} */
         DayOfWeek: "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
         /** @enum {unknown} */
-        DeliveryMethod: "Delivery" | "Pickup" | null;
+        DeliveryMethod: "Delivery" | "Pickup";
         FileDto: {
             /** Format: uuid */
             id: string;
@@ -2970,7 +2970,7 @@ export interface components {
             invitedBy: null | string;
         };
         /** @enum {unknown} */
-        KidsAgeGroup: "UnderSeven" | "SevenToFourteen" | null;
+        KidsAgeGroup: "UnderSeven" | "SevenToFourteen";
         KidsGroupDto: {
             label: string;
             /** Format: time */
