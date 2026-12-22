@@ -1,0 +1,3 @@
+# Generated from speranta-api's contract by `bun run api:types`: collapsed in diffs, LF everywhere.
+src/lib/api/openapi.json linguist-generated=true text eol=lf
+src/lib/api/schema.d.ts linguist-generated=true text eol=lf

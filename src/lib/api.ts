@@ -1,3 +1,5 @@
+import type { components } from './api/schema'
+
 // One place that knows where the API is and how errors come back.
 //
 // Dev: VITE_API_BASE is unset, so requests go to "/api/..." and Vite's proxy
@@ -74,138 +76,36 @@ export async function request<T>(path: string, init: RequestOptions = {}): Promi
   return (text ? JSON.parse(text) : undefined) as T
 }
 
-// ---- Shapes mirrored from speranta-api's Contracts.cs --------------------------
+// ---- Shapes: generated from speranta-api's contract ------------------------------
+//
+// schema.d.ts is generated from the API's committed openapi/v1.json (`bun run api:types`), so a
+// field the API renames or drops fails the build here instead of breaking a page. Never write a
+// shape by hand: alias it from the contract (the API's names on the right).
 
-export type DayOfWeek = 'Sunday' | 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday'
+/** A shape from the API's contract, by its schema name. */
+export type Schema<Name extends keyof components['schemas']> = components['schemas'][Name]
 
-export interface ServiceTime {
-  day: DayOfWeek
-  /** "HH:mm:ss" */
-  start: string
-  end: string
-}
-
-export interface KidsGroup {
-  label: string
-  start: string
-  end: string
-}
-
-export interface Flyer {
-  /** API-relative: "/flyer" */
-  url: string
-  fileName: string
-  uploadedAt: string
-  sizeBytes: number
-}
-
-export interface BookInfo {
-  slug: string
-  title: string
-  isAvailable: boolean
-  asksAgeGroup: boolean
-  asksBibleAtHome: boolean
-  allowsPickup: boolean
-  isForChildren: boolean
-  /** One sentence for the catalogue. */
-  blurb: string
-  /** API-relative; null for the six launch books, whose covers ship with this client. */
-  coverUrl: string | null
-}
-
+export type DayOfWeek = Schema<'DayOfWeek'>
+/** start / end are "HH:mm:ss". */
+export type ServiceTime = Schema<'ServiceTimeDto'>
+export type KidsGroup = Schema<'KidsGroupDto'>
+/** url is API-relative: "/flyer". */
+export type Flyer = Schema<'FlyerDto'>
+/** coverUrl is API-relative; null for the six launch books, whose covers ship with this client. */
+export type BookInfo = Schema<'BookDto'>
 /** Everything a book's page shows (GET /books/{slug}). */
-export interface BookPageData {
-  slug: string
-  title: string
-  heading: string
-  blurb: string
-  lead: string
-  paragraphs: string[]
-  benefits: string[]
-  closing: string | null
-  formEyebrow: string
-  formTitle: string
-  coverUrl: string | null
-  bannerUrl: string | null
-  isAvailable: boolean
-  asksAgeGroup: boolean
-  asksBibleAtHome: boolean
-  allowsPickup: boolean
-  isForChildren: boolean
-}
+export type BookPageData = Schema<'BookPage'>
+export type SiteInfo = Schema<'SiteInfo'>
+export type AnnouncementSummary = Schema<'AnnouncementSummary'>
+export type AnnouncementDetail = Schema<'AnnouncementDetail'>
+export type AnnouncementPage = Schema<'PageOfAnnouncementSummary'>
 
-export interface SiteInfo {
-  services: ServiceTime[]
-  kidsGroups: KidsGroup[]
-  kidsPhone: string
-  flyer: Flyer | null
-  books: BookInfo[]
-}
-
-export interface AnnouncementSummary {
-  slug: string
-  title: string
-  excerpt: string
-  coverUrl: string | null
-  publishedAt: string
-}
-
-export interface AnnouncementDetail {
-  slug: string
-  title: string
-  bodyHtml: string
-  coverUrl: string | null
-  publishedAt: string
-}
-
-export interface Page<T> {
-  items: T[]
-  total: number
-  pageNumber: number
-  pageSize: number
-}
-
-export type AgeGroup = 'Under20' | 'From20To30' | 'From30To40' | 'From40To50' | 'From50To70' | 'Over70'
-export type DeliveryMethod = 'Delivery' | 'Pickup'
-
-export interface BookOrderRequest {
-  bookSlug: string
-  fullName: string
-  phone: string
-  deliveryMethod: DeliveryMethod
-  address: string
-  ageGroup: AgeGroup | null
-  hasBibleAtHome: boolean | null
-  acceptsDeliveryArea: boolean
-  acceptsDataUse: boolean
-  website: string
-}
-
-export interface KidsSignupRequest {
-  parentName: string
-  phone: string
-  email: string
-  childFirstName: string
-  childAge: number | null
-  participatedBefore: boolean | null
-  message: string
-  acceptsDataUse: boolean
-  website: string
-}
-
-export interface ContactMessageRequest {
-  firstName: string
-  lastName: string
-  email: string
-  subject: string
-  message: string
-  acceptsDataUse: boolean
-  website: string
-}
-
-export interface SubmissionReceipt {
-  reference: number
-}
+export type AgeGroup = Schema<'AgeGroup'>
+export type DeliveryMethod = Schema<'DeliveryMethod'>
+export type BookOrderRequest = Schema<'BookOrderRequest'>
+export type KidsSignupRequest = Schema<'KidsSignupRequest'>
+export type ContactMessageRequest = Schema<'ContactMessageRequest'>
+export type SubmissionReceipt = Schema<'SubmissionReceipt'>
 
 const post = <T>(path: string, body: unknown) =>
   request<T>(path, { method: 'POST', body: JSON.stringify(body) })
@@ -218,7 +118,7 @@ export const api = {
   announcements: (page = 1, pageSize = 9, home = false) => {
     const query = new URLSearchParams({ page: String(page), pageSize: String(pageSize) })
     if (home) query.set('home', 'true')
-    return request<Page<AnnouncementSummary>>(`/announcements?${query}`)
+    return request<AnnouncementPage>(`/announcements?${query}`)
   },
 
   announcement: (slug: string) => request<AnnouncementDetail>(`/announcements/${encodeURIComponent(slug)}`),
